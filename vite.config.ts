@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [vue(), vuetify({ autoImport: true })],
   server: {
     port: 4000,
-    host: true
+    host: true,
+    allowedHosts: "https://uk-project-p2q0.onrender.com"
   }
 });
