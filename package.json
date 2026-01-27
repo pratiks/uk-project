@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "start": "vite preview"
+    "start": "node server.js"
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
+    "compression": "^1.8.1",
+    "express": "^5.2.1",
     "vue": "^3.4.38",
     "vuetify": "^3.6.11",
     "xlsx": "^0.18.5"
