@@ -5,6 +5,6 @@ import vuetify from "vite-plugin-vuetify";
 export default defineConfig({
   plugins: [vue(), vuetify({ autoImport: true })],
   server: {
-    port: 5173
+    port: 4000
   }
 });
