@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { actions, barriers } from "../lib/data";
+import { actionsStore, barriersStore, raciStore } from "../lib/store";
 import { capScore, phaseLabels, riskScore } from "../lib/scoring";
 import type { BarrierType, Phase } from "../lib/types";
+import ImportPanel from "./ImportPanel.vue";
 
 const phaseFilter = ref<Phase | "all">("all");
 const barrierFilter = ref<BarrierType | "all">("all");
@@ -10,17 +11,17 @@ const capMin = ref(0);
 const capMax = ref(100);
 
 const actionRows = computed(() =>
-  actions
+  actionsStore.value
     .map((action) => ({
       ...action,
       capScore: capScore(action),
-      riskScore: riskScore(action.id, barriers)
+      riskScore: riskScore(action.id, barriersStore.value)
     }))
     .filter((action) => (phaseFilter.value === "all" ? true : action.phase === phaseFilter.value))
     .filter((action) => action.capScore >= capMin.value && action.capScore <= capMax.value)
     .filter((action) => {
       if (barrierFilter.value === "all") return true;
-      return barriers.some((barrier) => barrier.actionId === action.id && barrier.type === barrierFilter.value);
+      return barriersStore.value.some((barrier) => barrier.actionId === action.id && barrier.type === barrierFilter.value);
     })
 );
 
@@ -35,6 +36,11 @@ const highRiskCount = computed(() => actionRows.value.filter((row) => row.riskSc
 
 <template>
   <v-container class="py-6" fluid>
+    <v-row>
+      <v-col cols="12">
+        <ImportPanel />
+      </v-col>
+    </v-row>
     <v-row>
       <v-col cols="12">
         <div class="hero-panel">
@@ -148,7 +154,7 @@ const highRiskCount = computed(() => actionRows.value.filter((row) => row.riskSc
                   <div class="text-caption mt-1">{{ action.capScore }}</div>
                 </td>
                 <td>{{ action.riskScore }}</td>
-                <td>{{ action.id === 'A2' ? 'State Water Agency' : action.id === 'A3' ? 'Soil Protection Unit' : 'MAPF' }}</td>
+                <td>{{ raciStore.find((row) => row.actionId === action.id)?.responsible || "—" }}</td>
               </tr>
             </tbody>
           </v-table>

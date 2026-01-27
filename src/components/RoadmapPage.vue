@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { actions, barriers } from "../lib/data";
+import { actionsStore, barriersStore } from "../lib/store";
 import { capScore, phaseLabels, riskScore } from "../lib/scoring";
 import type { Phase } from "../lib/types";
 
@@ -8,11 +8,11 @@ const selectedPhase = ref<Phase | "all">("all");
 
 const phaseGroups = computed(() => {
   const grouped = {
-    Phase1_2030: [] as typeof actions,
-    Phase2_2040: [] as typeof actions,
-    Phase3_2055: [] as typeof actions
+    Phase1_2030: [] as typeof actionsStore.value,
+    Phase2_2040: [] as typeof actionsStore.value,
+    Phase3_2055: [] as typeof actionsStore.value
   };
-  actions.forEach((action) => {
+  actionsStore.value.forEach((action) => {
     grouped[action.phase].push(action);
   });
   return grouped;
@@ -79,7 +79,7 @@ const filteredPhases = computed(() => {
                   <v-chip size="x-small" color="primary" variant="tonal">CAP {{ capScore(action) }}</v-chip>
                 </div>
                 <div class="text-caption text-medium-emphasis mt-1">{{ action.description }}</div>
-                <div class="text-caption mt-2">Risk score: {{ riskScore(action.id, barriers) }}</div>
+                <div class="text-caption mt-2">Risk score: {{ riskScore(action.id, barriersStore) }}</div>
               </div>
             </div>
           </div>

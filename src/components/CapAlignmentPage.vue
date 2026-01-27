@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { actions } from "../lib/data";
+import { actionsStore } from "../lib/store";
 import { capBreakdown, capScore } from "../lib/scoring";
 
 const minScore = ref(0);
@@ -8,7 +8,7 @@ const maxScore = ref(100);
 const selected = ref<string | null>(null);
 
 const scoredActions = computed(() =>
-  actions
+  actionsStore.value
     .map((action) => ({
       ...action,
       capScore: capScore(action),

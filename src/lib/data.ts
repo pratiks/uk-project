@@ -1,6 +1,6 @@
 import type { ActionItem, Barrier, DonorCommitment, RaciAssignment } from "./types";
 
-export const actions: ActionItem[] = [
+export const defaultActions: ActionItem[] = [
   {
     id: "A1",
     name: "Digital Farm Extension Services",
@@ -63,7 +63,7 @@ export const actions: ActionItem[] = [
   }
 ];
 
-export const barriers: Barrier[] = [
+export const defaultBarriers: Barrier[] = [
   {
     id: "B1",
     actionId: "A1",
@@ -162,7 +162,7 @@ export const barriers: Barrier[] = [
   }
 ];
 
-export const raciAssignments: RaciAssignment[] = [
+export const defaultRaciAssignments: RaciAssignment[] = [
   {
     actionId: "A1",
     responsible: "MAPF Digital Services",
@@ -207,7 +207,7 @@ export const raciAssignments: RaciAssignment[] = [
   }
 ];
 
-export const donorCommitments: DonorCommitment[] = [
+export const defaultDonorCommitments: DonorCommitment[] = [
   { actionId: "A1", committed: true, notes: "EU Digital Agriculture grant pipeline" },
   { actionId: "A2", committed: false, notes: "Awaiting co-finance" },
   { actionId: "A3", committed: true, notes: "FAO technical program" },

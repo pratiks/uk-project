@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { actions, raciAssignments, institutions } from "../lib/data";
+import { institutions } from "../lib/data";
+import { actionsStore, raciStore } from "../lib/store";
 
 const filterInstitution = ref("all");
 
 const raciRows = computed(() =>
-  actions
+  actionsStore.value
     .map((action) => {
-      const assignment = raciAssignments.find((item) => item.actionId === action.id);
+      const assignment = raciStore.value.find((item) => item.actionId === action.id);
       return {
         action,
         assignment
@@ -46,7 +47,7 @@ const raciRows = computed(() =>
             <v-list-item v-for="item in institutions" :key="item">
               <v-list-item-title>{{ item }}</v-list-item-title>
               <v-list-item-subtitle>
-                {{ raciAssignments.filter((assignment) => assignment.responsible === item).length }} responsible roles
+                {{ raciStore.filter((assignment) => assignment.responsible === item).length }} responsible roles
               </v-list-item-subtitle>
             </v-list-item>
           </v-list>

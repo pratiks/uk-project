@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { actions, donorCommitments } from "../lib/data";
+import { actionsStore, donorCommitmentsStore } from "../lib/store";
 import type { FundingMechanism } from "../lib/types";
 
 const mechanismFilter = ref<FundingMechanism | "all">("all");
 
 const fundingRows = computed(() =>
-  actions
+  actionsStore.value
     .filter((action) => (mechanismFilter.value === "all" ? true : action.funding.includes(mechanismFilter.value)))
     .map((action) => ({
       ...action,
-      commitment: donorCommitments.find((item) => item.actionId === action.id)
+      commitment: donorCommitmentsStore.value.find((item) => item.actionId === action.id)
     }))
 );
 

@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { actions, barriers } from "../lib/data";
+import { actionsStore, barriersStore } from "../lib/store";
 import { riskScore } from "../lib/scoring";
 import type { BarrierType } from "../lib/types";
 
 const filterType = ref<BarrierType | "all">("all");
 
 const rankedActions = computed(() =>
-  actions
+  actionsStore.value
     .map((action) => ({
       ...action,
-      riskScore: riskScore(action.id, barriers)
+      riskScore: riskScore(action.id, barriersStore.value)
     }))
     .filter((action) => {
       if (filterType.value === "all") return true;
-      return barriers.some((barrier) => barrier.actionId === action.id && barrier.type === filterType.value);
+      return barriersStore.value.some((barrier) => barrier.actionId === action.id && barrier.type === filterType.value);
     })
     .sort((a, b) => b.riskScore - a.riskScore)
 );
@@ -22,10 +22,11 @@ const rankedActions = computed(() =>
 const hotspots = computed(() => rankedActions.value.slice(0, 5));
 
 const bubblePoints = computed(() => {
-  return actions.map((action, index) => {
-    const actionBarriers = barriers.filter((barrier) => barrier.actionId === action.id);
-    const avgSeverity = actionBarriers.reduce((sum, b) => sum + b.severity, 0) / actionBarriers.length;
-    const avgUrgency = actionBarriers.reduce((sum, b) => sum + b.urgency, 0) / actionBarriers.length;
+  return actionsStore.value.map((action) => {
+    const actionBarriers = barriersStore.value.filter((barrier) => barrier.actionId === action.id);
+    const divisor = actionBarriers.length || 1;
+    const avgSeverity = actionBarriers.reduce((sum, b) => sum + b.severity, 0) / divisor;
+    const avgUrgency = actionBarriers.reduce((sum, b) => sum + b.urgency, 0) / divisor;
     return {
       action,
       severity: avgSeverity,
@@ -99,7 +100,7 @@ const bubblePoints = computed(() => {
                 <td>{{ index + 1 }}</td>
                 <td>{{ action.name }}</td>
                 <td>{{ action.riskScore }}</td>
-                <td>{{ barriers.find((barrier) => barrier.actionId === action.id)?.description }}</td>
+                <td>{{ barriersStore.find((barrier) => barrier.actionId === action.id)?.description }}</td>
               </tr>
             </tbody>
           </v-table>
