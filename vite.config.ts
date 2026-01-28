@@ -7,6 +7,6 @@ export default defineConfig({
   server: {
     port: 4000,
     host: true,
-    allowedHosts: "https://uk-project-p2q0.onrender.com"
+    allowedHosts: [".onrender.com"]
   }
 });
